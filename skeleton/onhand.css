@@ -1,0 +1,335 @@
+/*
+ * OnHand — shared mobile-first styles.
+ * Apps theme via CSS variables, set from domain config on the root element:
+ *   --accent, --bg, --card
+ */
+
+:root {
+  --accent: #4f7a4a;
+  --bg: #f8f6f2;
+  --card: #ffffff;
+  --ink: #2b2b2b;
+  --ink-soft: #6a6a6a;
+  --line: #e6e2da;
+  --danger: #b04a3a;
+  --radius: 12px;
+  --tap: 48px;
+}
+
+* { box-sizing: border-box; }
+
+.onhand-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+  padding: 0 0 48px;
+}
+
+.onhand-header {
+  width: 100%;
+  max-width: 560px;
+  padding: 24px 16px 8px;
+}
+
+.onhand-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.5px;
+}
+
+.onhand-tagline {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.onhand-main {
+  width: 100%;
+  max-width: 560px;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.onhand-section {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+.onhand-section h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+/* ── Inventory chips ─────────────────────────────────────────────── */
+
+.onhand-chip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.onhand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+.onhand-chip--priority {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--card));
+}
+
+.onhand-chip-name {
+  white-space: nowrap;
+}
+
+.onhand-chip-btn {
+  min-width: 28px;
+  min-height: 28px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.onhand-chip-priority:active,
+.onhand-chip-priority:hover {
+  color: var(--accent);
+}
+
+.onhand-chip-remove:active,
+.onhand-chip-remove:hover {
+  color: var(--danger);
+}
+
+.onhand-add-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.onhand-add-input {
+  flex: 1;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.onhand-btn {
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.onhand-btn--accent {
+  background: var(--accent);
+  color: #fff;
+}
+
+.onhand-btn--ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+
+.onhand-reset-btn {
+  margin-top: 12px;
+  width: 100%;
+}
+
+/* ── Constraints ─────────────────────────────────────────────────── */
+
+.onhand-constraint-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.onhand-field-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.onhand-select {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 1rem;
+}
+
+.onhand-multi-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.onhand-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.onhand-range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.onhand-range {
+  flex: 1;
+  min-height: var(--tap);
+  accent-color: var(--accent);
+}
+
+.onhand-range-value {
+  min-width: 32px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* ── Plan cards ──────────────────────────────────────────────────── */
+
+.onhand-plan-card--top {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--card)), var(--card));
+  border: 2px solid var(--accent);
+}
+
+.onhand-plan-title {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+}
+
+.onhand-plan-blurb {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.onhand-reasons {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.onhand-reasons li { margin-bottom: 4px; }
+
+.onhand-missing-heading {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.onhand-missing-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.onhand-missing-list li {
+  background: color-mix(in srgb, var(--danger) 12%, var(--card));
+  color: var(--danger);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+.onhand-runners {
+  margin-top: 14px;
+}
+
+.onhand-runners-heading {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.onhand-plan-card--mini {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  background: var(--bg);
+}
+
+.onhand-plan-card--mini .onhand-plan-title {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.onhand-mini-score {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.onhand-shuffle-btn {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.onhand-no-plan {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* ── Small screens: fine, everything is already one column ───────── */
+
+@media (min-width: 600px) {
+  .onhand-app { padding-top: 24px; }
+}
