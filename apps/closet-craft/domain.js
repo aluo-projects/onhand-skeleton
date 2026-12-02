@@ -159,6 +159,7 @@ export const domain = {
     constraintsHeading: 'Today\u2019s conditions',
     priorityOn: 'Your favourite',
     priorityOff: 'Mark as favourite',
+    priorityWord: 'favourite',
     planHeading: 'Today\u2019s outfit',
     missingHeading: 'Gaps in your wardrobe',
     shuffleButton: 'Not feeling it \u2014 another look',

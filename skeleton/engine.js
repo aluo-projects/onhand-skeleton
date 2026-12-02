@@ -116,7 +116,7 @@ export function createStore(appId, seedItems) {
  * @returns {Array} ranked results, each:
  *   { entry, score, coveredTags: string[], missingTags: string[], reasons: string[] }
  */
-export function scorePlans({ inventory, catalog, constraints }) {
+export function scorePlans({ inventory, catalog, constraints, priorityWord = 'priority' }) {
   // Build a tag → item map so we can check priority per tag
   const tagToItems = new Map();
   for (const item of inventory) {
@@ -197,7 +197,7 @@ export function scorePlans({ inventory, catalog, constraints }) {
     for (const tag of priorityCovered) {
       for (const item of tagToItems.get(tag) ?? []) {
         if (item.priority && !mentionedItems.has(item.id)) {
-          reasons.push(`uses ${item.name} first — marked use-soon`);
+          reasons.push(`uses ${item.name} first — marked ${priorityWord}`);
           mentionedItems.add(item.id);
         }
       }
@@ -383,6 +383,7 @@ export function renderApp(rootEl, domain) {
       inventory: store.list(),
       catalog: domain.catalog ?? [],
       constraints: currentConstraints,
+      priorityWord: domain.labels?.priorityWord,
     });
   }
 

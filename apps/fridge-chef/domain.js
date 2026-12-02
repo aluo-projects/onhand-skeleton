@@ -154,6 +154,7 @@ export const domain = {
     constraintsHeading: 'Tonight\u2019s constraints',
     priorityOn: 'Use soon',
     priorityOff: 'Mark use soon',
+    priorityWord: 'use soon',
     planHeading: 'Tonight\u2019s pick',
     missingHeading: 'Shopping list',
     shuffleButton: 'Not tonight \u2014 show another',
